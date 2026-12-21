@@ -6,12 +6,12 @@ const DRIVE_URL = 'https://drive.google.com/drive/folders/11Qe4RZL55EdR4GIaFetgQ
 
 type Product = { slug: string; name: string; price: number; category: string; hue: number; status: string }
 const products: Product[] = [
-  { slug: 'producto-ejemplo-01', name: 'Producto ejemplo 01', price: 499, category: 'Destacados', hue: 18, status: 'Borrador' },
-  { slug: 'producto-ejemplo-02', name: 'Producto ejemplo 02', price: 649, category: 'Destacados', hue: 160, status: 'En revisión' },
-  { slug: 'producto-ejemplo-03', name: 'Producto ejemplo 03', price: 799, category: 'Nuevos', hue: 215, status: 'Aprobado' },
-  { slug: 'producto-ejemplo-04', name: 'Producto ejemplo 04', price: 899, category: 'Nuevos', hue: 280, status: 'Publicado' },
-  { slug: 'producto-ejemplo-05', name: 'Producto ejemplo 05', price: 1099, category: 'Edición especial', hue: 45, status: 'Borrador' },
-  { slug: 'producto-ejemplo-06', name: 'Producto ejemplo 06', price: 1299, category: 'Edición especial', hue: 330, status: 'En revisión' },
+  { slug: 'bolsa-toquilla-chica', name: 'Bolsa de toquilla chica', price: 250, category: 'Bolsas de toquilla', hue: 35, status: 'Borrador' },
+  { slug: 'bolsa-toquilla-mediana', name: 'Bolsa de toquilla mediana', price: 350, category: 'Bolsas de toquilla', hue: 45, status: 'En revisión' },
+  { slug: 'bolsa-toquilla-grande', name: 'Bolsa de toquilla grande', price: 450, category: 'Bolsas de toquilla', hue: 25, status: 'Aprobado' },
+  { slug: 'hamaca-individual', name: 'Hamaca individual', price: 650, category: 'Hamacas', hue: 160, status: 'Publicado' },
+  { slug: 'hamaca-matrimonial', name: 'Hamaca matrimonial', price: 950, category: 'Hamacas', hue: 190, status: 'Borrador' },
+  { slug: 'artesania-hecha-a-mano', name: 'Artesanía hecha a mano', price: 300, category: 'Otras artesanías', hue: 280, status: 'En revisión' },
 ]
 const money = (n: number) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' })
 
@@ -43,9 +43,9 @@ function Seo({ title, description, path = '/', noindex = false, schema }: { titl
 const orgSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': SITE + '/#organization', name: 'MadeInCap', url: SITE + '/', logo: SITE + '/og.svg' },
-    { '@type': 'WebSite', '@id': SITE + '/#website', name: 'MadeInCap', url: SITE + '/', inLanguage: 'es-MX', publisher: { '@id': SITE + '/#organization' }, potentialAction: { '@type': 'SearchAction', target: SITE + '/catalogo?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
-    { '@type': 'ItemList', name: 'Productos MadeInCap', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/producto/${p.slug}`, name: p.name })) },
+    { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Capibaras', url: SITE + '/', logo: SITE + '/og.svg' },
+    { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Capibaras', url: SITE + '/', inLanguage: 'es-MX', publisher: { '@id': SITE + '/#organization' }, potentialAction: { '@type': 'SearchAction', target: SITE + '/catalogo?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
+    { '@type': 'ItemList', name: 'Productos Capibaras', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/producto/${p.slug}`, name: p.name })) },
   ],
 }
 
@@ -66,13 +66,13 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <div className="announce">Envío a todo México · Pago seguro · Hecho en México</div>
+      <div className="announce">Artesanías hechas a mano · Bolsas de toquilla · Hamacas</div>
       <header className="top">
-        <Link className="brand" to="/" aria-label="MadeInCap, inicio"><img src={import.meta.env.BASE_URL + 'logo.svg'} alt="MadeInCap" width="170" height="42" /></Link>
+        <Link className="brand" to="/" aria-label="Capibaras, inicio"><img src={import.meta.env.BASE_URL + 'logo.svg'} alt="Capibaras" width="170" height="42" /></Link>
         <nav aria-label="Principal">
           <NavLink to="/catalogo">Comprar</NavLink>
-          <NavLink to="/catalogo">Destacados</NavLink>
-          <NavLink to="/catalogo">Nuevos</NavLink>
+          <NavLink to="/catalogo">Bolsas de toquilla</NavLink>
+          <NavLink to="/catalogo">Hamacas</NavLink>
           <NavLink to="/nosotros">Nosotros</NavLink>
           <NavLink to="/contacto">Contacto</NavLink>
         </nav>
@@ -84,14 +84,14 @@ function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main id="contenido">{children}</main>
       <footer>
-        <strong>MadeInCap</strong>
+        <strong>Capibaras</strong>
         <nav aria-label="Legal">
           <Link to="/legal/privacidad">Privacidad</Link>
           <Link to="/legal/terminos">Términos</Link>
           <Link to="/legal/envios-y-devoluciones">Envíos y devoluciones</Link>
           <Link to="/wireframes">Wireframes</Link>
         </nav>
-        <small>Productos de ejemplo mientras se define el catálogo real.</small>
+        <small>Precios de ejemplo, por confirmar con el catálogo real.</small>
       </footer>
     </>
   )
@@ -102,7 +102,7 @@ function Card({ p }: { p: Product }) {
     <article className="card">
       <Link to={`/producto/${p.slug}`} aria-label={`Ver ${p.name}`}>
         <div className="thumb" style={{ background: `linear-gradient(145deg,hsl(${p.hue} 75% 55%),hsl(${p.hue + 50} 80% 35%))` }}>
-          <span>MadeInCap</span><b>{p.name.slice(-2)}</b>
+          <span>Capibaras</span><b>{p.category[0]}</b>
         </div>
       </Link>
       <div className="card-body">
@@ -117,12 +117,12 @@ function Card({ p }: { p: Product }) {
 
 function Home() {
   return <Shell>
-    <Seo title="MadeInCap | Catálogo de productos" description="Catálogo MadeInCap: productos, precios y disponibilidad. Compra segura y envío a todo México." schema={orgSchema} />
+    <Seo title="Capibaras | Catálogo de productos" description="Capibaras: bolsas de toquilla en distintas medidas, hamacas y artesanías hechas a mano. Precios y disponibilidad." schema={orgSchema} />
     <section className="hero">
       <div>
-        <p className="eyebrow">Nueva colección</p>
-        <h1>MadeInCap</h1>
-        <p className="lead">Productos hechos en México, del taller a tu puerta. Compra en línea con envío a todo el país.</p>
+        <p className="eyebrow">Artesanías hechas a mano</p>
+        <h1>Capibaras</h1>
+        <p className="lead">Bolsas de toquilla en distintas medidas, hamacas y otras artesanías elaboradas a mano en un penal. Cada pieza apoya el trabajo y la reinserción de quienes la hacen.</p>
         <div className="actions"><Link className="btn" to="/catalogo">Comprar ahora</Link><Link className="btn ghost" to="/nosotros">Conoce la marca</Link></div>
       </div>
       <div className="hero-art" aria-hidden="true"><img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" width="420" /></div>
@@ -133,7 +133,7 @@ function Home() {
     </section>
     <section className="section">
       <div className="section-head"><h2>Categorías</h2></div>
-      <div className="grid">{['Destacados', 'Nuevos', 'Edición especial'].map(c => (
+      <div className="grid">{['Bolsas de toquilla', 'Hamacas', 'Otras artesanías'].map(c => (
         <Link key={c} className="cat-tile" to="/catalogo"><span>{c}</span><small>Comprar →</small></Link>))}
       </div>
     </section>
@@ -143,7 +143,7 @@ function Home() {
       <form onSubmit={e => e.preventDefault()}><label>Correo<input type="email" required placeholder="tu@correo.com" /></label><button className="btn" type="submit">Suscribirme</button></form>
     </section>
     <section className="section steps">
-      <h2>El ciclo MadeInCap</h2>
+      <h2>El ciclo Capibaras</h2>
       <ol>
         <li><b>Captura</b><span>Sube la foto desde el móvil a Drive.</span></li>
         <li><b>Composición</b><span>Recorte, formatos y logo exacto por código.</span></li>
@@ -158,7 +158,7 @@ function Catalog() {
   const [q, setQ] = useState('')
   const list = products.filter(p => (p.name + p.category).toLowerCase().includes(q.toLowerCase()))
   return <Shell>
-    <Seo title="Catálogo | MadeInCap" description="Explora el catálogo MadeInCap por producto y categoría, con precios en pesos mexicanos." path="/catalogo" schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Catálogo MadeInCap', url: SITE + '/catalogo', inLanguage: 'es-MX' }} />
+    <Seo title="Catálogo | Capibaras" description="Catálogo Capibaras: bolsas de toquilla, hamacas y artesanías hechas a mano, con precios en pesos mexicanos." path="/catalogo" schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Catálogo Capibaras', url: SITE + '/catalogo', inLanguage: 'es-MX' }} />
     <section className="section">
       <p className="eyebrow">Catálogo</p><h1>Productos</h1>
       <label className="search">Buscar<input value={q} onChange={e => setQ(e.target.value)} placeholder="Nombre o categoría" /></label>
@@ -172,13 +172,13 @@ function ProductPage() {
   const { slug } = useParams()
   const p = products.find(x => x.slug === slug) || products[0]
   const schema = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Product', name: p.name, category: p.category, brand: { '@type': 'Brand', name: 'MadeInCap' }, image: SITE + '/og.svg', offers: { '@type': 'Offer', priceCurrency: 'MXN', price: p.price, availability: 'https://schema.org/InStock', url: `${SITE}/producto/${p.slug}` } },
+    { '@type': 'Product', name: p.name, category: p.category, brand: { '@type': 'Brand', name: 'Capibaras' }, image: SITE + '/og.svg', offers: { '@type': 'Offer', priceCurrency: 'MXN', price: p.price, availability: 'https://schema.org/InStock', url: `${SITE}/producto/${p.slug}` } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Catálogo', item: SITE + '/catalogo' }, { '@type': 'ListItem', position: 3, name: p.name }] },
   ] }
   return <Shell>
-    <Seo title={`${p.name} | MadeInCap`} description={`${p.name} de MadeInCap por ${money(p.price)} MXN. Consulta disponibilidad y envío.`} path={`/producto/${p.slug}`} schema={schema} />
+    <Seo title={`${p.name} | Capibaras`} description={`${p.name} de Capibaras por ${money(p.price)} MXN. Consulta disponibilidad y envío.`} path={`/producto/${p.slug}`} schema={schema} />
     <section className="section product">
-      <div className="thumb big" style={{ background: `linear-gradient(145deg,hsl(${p.hue} 75% 55%),hsl(${p.hue + 50} 80% 35%))` }}><span>MadeInCap</span><b>{p.name.slice(-2)}</b></div>
+      <div className="thumb big" style={{ background: `linear-gradient(145deg,hsl(${p.hue} 75% 55%),hsl(${p.hue + 50} 80% 35%))` }}><span>Capibaras</span><b>{p.category[0]}</b></div>
       <div>
         <nav aria-label="Migas de pan"><Link to="/">Inicio</Link> / <Link to="/catalogo">Catálogo</Link> / {p.name}</nav>
         <p className="eyebrow">{p.category}</p><h1>{p.name}</h1>
@@ -191,7 +191,7 @@ function ProductPage() {
 }
 
 function Simple({ title, path, children }: { title: string; path: string; children: React.ReactNode }) {
-  return <Shell><Seo title={`${title} | MadeInCap`} description={`${title} de MadeInCap.`} path={path} /><section className="section narrow"><h1>{title}</h1>{children}</section></Shell>
+  return <Shell><Seo title={`${title} | Capibaras`} description={`${title} de Capibaras.`} path={path} /><section className="section narrow"><h1>{title}</h1>{children}</section></Shell>
 }
 
 function Wireframes() {
@@ -201,7 +201,7 @@ function Wireframes() {
     { id: 'C', name: 'Panel primero', desc: 'Entrada al ciclo de publicación y métricas. Para operar diario desde el móvil.', blocks: ['Estado del ciclo', 'Entrada Drive', 'Cola de aprobación', 'Publicaciones por canal'] },
   ]
   return <Shell>
-    <Seo title="Wireframes | MadeInCap" description="Opciones de estructura visual para MadeInCap." path="/wireframes" noindex />
+    <Seo title="Wireframes | Capibaras" description="Opciones de estructura visual para Capibaras." path="/wireframes" noindex />
     <section className="section">
       <p className="eyebrow">A elegir</p><h1>Wireframes</h1>
       <p className="lead">Tres estructuras para la portada. Se puede combinar: por ejemplo A para público y C para el panel.</p>
@@ -232,7 +232,7 @@ function Wireframes() {
 
 function AdminShell({ title, children }: { title: string; children: React.ReactNode }) {
   return <Shell>
-    <Seo title={`${title} | Panel MadeInCap`} description="Panel interno MadeInCap." path="/admin" noindex />
+    <Seo title={`${title} | Panel Capibaras`} description="Panel interno Capibaras." path="/admin" noindex />
     <section className="section">
       <p className="eyebrow">Panel interno</p><h1>{title}</h1>
       <nav className="admin-nav" aria-label="Panel">
@@ -272,7 +272,7 @@ function AdminEntry() {
       ctx.fillStyle = '#111'; ctx.fillRect(0, 0, size, size)
       ctx.drawImage(img, (size - w) / 2, ((size - 170) - h) / 2, w, h)
       ctx.fillStyle = '#0b0b0f'; ctx.fillRect(0, size - 170, size, 170)
-      ctx.fillStyle = '#c8f169'; ctx.font = 'bold 54px system-ui'; ctx.fillText('MadeInCap', 48, size - 96)
+      ctx.fillStyle = '#c8f169'; ctx.font = 'bold 54px system-ui'; ctx.fillText('Capibaras', 48, size - 96)
       ctx.fillStyle = '#fff'; ctx.font = '42px system-ui'
       ctx.fillText(`${name} · $${price} MXN`, 48, size - 38)
       setOut(c.toDataURL('image/jpeg', 0.9))
@@ -312,7 +312,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/catalogo" element={<Catalog />} />
         <Route path="/producto/:slug" element={<ProductPage />} />
-        <Route path="/nosotros" element={<Simple title="Nosotros" path="/nosotros"><p>Historia, origen y propuesta de valor de MadeInCap. Pendiente de redactar con los datos reales de la marca.</p></Simple>} />
+        <Route path="/nosotros" element={<Simple title="Nosotros" path="/nosotros"><p>Capibaras es un proyecto de artesanías: bolsas de toquilla en distintas medidas, hamacas y otras piezas hechas a mano en un penal. Cada compra reconoce el oficio de las personas que las elaboran y apoya su proceso de reinserción.</p></Simple>} />
         <Route path="/contacto" element={<Simple title="Contacto" path="/contacto"><p>Canales de contacto, horario y ubicación. Pendiente de completar con los datos reales.</p></Simple>} />
         <Route path="/legal/privacidad" element={<Simple title="Aviso de privacidad" path="/legal/privacidad"><p>Pendiente de completar con responsable, finalidades y derechos ARCO.</p></Simple>} />
         <Route path="/legal/terminos" element={<Simple title="Términos" path="/legal/terminos"><p>Pendiente de completar con condiciones de venta, pago y entrega.</p></Simple>} />
