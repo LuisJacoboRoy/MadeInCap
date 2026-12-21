@@ -1,0 +1,50 @@
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14141a;background:#f7f5ef;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3ded2}
+.brand{font-weight:900;font-size:1.45rem;text-decoration:none;letter-spacing:-.04em}.brand span{color:#5b8c00}
+.top nav{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}.top nav a{text-decoration:none;font-weight:650}.top nav a.active{text-decoration:underline;text-underline-offset:4px}
+.pill{background:#14141a;color:#fff!important;padding:.45rem .9rem;border-radius:999px}
+main{min-height:70vh}.section{max-width:1180px;margin:auto;padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,2rem)}.narrow{max-width:760px}
+.hero{max-width:1180px;margin:auto;padding:clamp(2.5rem,7vw,5.5rem) clamp(1rem,4vw,2rem);display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:.98;letter-spacing:-.05em;margin:.4rem 0 1rem}h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:#5b8c00}.lead{font-size:1.2rem;color:#44434d;max-width:42rem}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}.btn{display:inline-block;background:#14141a;color:#fff;text-decoration:none;font-weight:750;padding:.8rem 1.25rem;border-radius:999px}.btn.ghost{background:transparent;color:#14141a;border:1px solid #14141a}
+.hero-art{display:grid;place-items:center}.phone{width:min(300px,80vw);aspect-ratio:9/16;background:#14141a;color:#fff;border-radius:2rem;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 30px 70px #0003;transform:rotate(2deg)}
+.phone span{color:#c8f169;font-weight:800}.phone b{font-size:3rem;margin:auto 0}.phone i{font-style:normal;background:#ffffff18;padding:.7rem;border-radius:.8rem}
+.section-head{display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.4rem}
+.card{background:#fff;border:1px solid #e3ded2;border-radius:1.2rem;overflow:hidden}.card a{text-decoration:none}.thumb{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:1rem;color:#fff}.thumb span{font-weight:900}.thumb b{font-size:4rem;line-height:1}.thumb.big{border-radius:1.2rem}
+.card-body{padding:1rem}.card-body small{text-transform:uppercase;letter-spacing:.1em;color:#777}.card-body h3{margin:.3rem 0}.card-body p{font-weight:800}
+.steps ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:0;list-style:none}.steps li{background:#14141a;color:#fff;border-radius:1rem;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem}.steps span{color:#d8d8de}
+.search,.form label{display:flex;flex-direction:column;gap:.35rem;font-weight:700;max-width:480px;margin:1rem 0}input{font:inherit;padding:.75rem .9rem;border:1px solid #c9c3b4;border-radius:.7rem;background:#fff}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.price{font-size:2rem;font-weight:900}
+.wire{background:#fff;border:1px solid #e3ded2;border-radius:1.2rem;padding:1.2rem}.wire-frame{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}.wire-frame div{border:2px dashed #aaa;border-radius:.7rem;padding:1rem;text-align:center;background:#f7f5ef;font-weight:650}
+.tree{background:#14141a;color:#e9f5cf;padding:1.2rem;border-radius:1rem;overflow:auto}
+.admin-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 2rem}.admin-nav a{text-decoration:none;background:#fff;border:1px solid #d8d2c2;padding:.55rem .9rem;border-radius:999px;font-weight:700}.admin-nav a.active{background:#14141a;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.stats div{background:#fff;border:1px solid #e3ded2;border-radius:1rem;padding:1.2rem;display:flex;flex-direction:column}.stats b{font-size:2.4rem}
+.pipeline li{margin:.6rem 0}.preview{width:min(540px,100%);aspect-ratio:1;background:#ddd;border-radius:1rem;margin-top:1rem}
+.table-wrap{overflow:auto;background:#fff;border:1px solid #e3ded2;border-radius:1rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid #eee}th{background:#14141a;color:#fff}
+footer{max-width:1180px;margin:auto;padding:2rem clamp(1rem,4vw,2rem);display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #e3ded2}footer nav{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:760px){.hero,.product{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+
+/* Estilo Paper (plantilla Saleor Commerce) adaptado a Vite: blanco, minimalista */
+:root{background:#fff;color:#111}
+.announce{background:#111;color:#fff;text-align:center;font-size:.82rem;padding:.45rem 1rem;letter-spacing:.04em}
+.top{background:#fff;border-bottom:1px solid #e5e5e5}
+.brand img{display:block}
+.store-nav{font-size:.92rem}
+.hero{background:#fafafa;border-bottom:1px solid #eee;max-width:none;padding-inline:clamp(1rem,6vw,5rem)}
+.hero h1{font-weight:800}
+.btn{border-radius:.35rem;background:#111}
+.btn.ghost{border-color:#111}
+.card{border:none;border-radius:0;background:#fff}
+.thumb{border-radius:.35rem}
+.card-body{padding:.8rem 0}
+.add{margin-top:.5rem;background:#111;color:#fff;border:0;border-radius:.35rem;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+.add:hover{background:#333}
+.cat-tile{display:flex;flex-direction:column;gap:.4rem;background:#f4f4f4;border-radius:.5rem;padding:2.2rem 1.4rem;text-decoration:none;font-size:1.35rem;font-weight:750}
+.cat-tile small{font-size:.9rem;font-weight:600;color:#555}
+.newsletter{background:#111;color:#fff;border-radius:.6rem;margin-bottom:2rem}
+.newsletter form{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin-top:1rem}
+.newsletter label{display:flex;flex-direction:column;gap:.35rem;font-weight:650}
+.newsletter .btn{background:#c8f169;color:#111;border:0;cursor:pointer}
+footer{background:#fafafa;max-width:none;padding-inline:clamp(1rem,6vw,5rem)}

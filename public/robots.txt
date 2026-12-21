@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /wireframes
+
+Sitemap: https://madeincap.vercel.app/sitemap.xml
