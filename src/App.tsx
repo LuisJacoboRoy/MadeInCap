@@ -49,19 +49,6 @@ const orgSchema = {
   ],
 }
 
-function CartCount() {
-  const [n, setN] = useState(() => Number(localStorage.getItem('mic-cart') || 0))
-  useEffect(() => {
-    const f = () => setN(Number(localStorage.getItem('mic-cart') || 0))
-    window.addEventListener('mic-cart', f); return () => window.removeEventListener('mic-cart', f)
-  }, [])
-  return <>{n}</>
-}
-function addToCart() {
-  localStorage.setItem('mic-cart', String(Number(localStorage.getItem('mic-cart') || 0) + 1))
-  window.dispatchEvent(new Event('mic-cart'))
-}
-
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -78,8 +65,6 @@ function Shell({ children }: { children: React.ReactNode }) {
         </nav>
         <nav aria-label="Tienda" className="store-nav">
           <NavLink to="/catalogo" aria-label="Buscar">Buscar</NavLink>
-          <NavLink to="/admin" aria-label="Panel">Panel</NavLink>
-          <span aria-label="Carrito">Carrito (<CartCount />)</span>
         </nav>
       </header>
       <main id="contenido">{children}</main>
@@ -89,9 +74,8 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link to="/legal/privacidad">Privacidad</Link>
           <Link to="/legal/terminos">Términos</Link>
           <Link to="/legal/envios-y-devoluciones">Envíos y devoluciones</Link>
-          <Link to="/wireframes">Wireframes</Link>
         </nav>
-        <small>Precios de ejemplo, por confirmar con el catálogo real.</small>
+        <small>Catálogo en preparación: precios por confirmar.</small>
       </footer>
     </>
   )
@@ -108,8 +92,7 @@ function Card({ p }: { p: Product }) {
       <div className="card-body">
         <small>{p.category}</small>
         <h3><Link to={`/producto/${p.slug}`}>{p.name}</Link></h3>
-        <p>{money(p.price)} MXN</p>
-        <button className="add" onClick={addToCart}>Agregar al carrito</button>
+        <p>Precio por confirmar</p>
       </div>
     </article>
   )
@@ -117,13 +100,13 @@ function Card({ p }: { p: Product }) {
 
 function Home() {
   return <Shell>
-    <Seo title="Capibaras | Catálogo de productos" description="Capibaras: bolsas de toquilla en distintas medidas, hamacas y artesanías hechas a mano. Precios y disponibilidad." schema={orgSchema} />
+    <Seo title="Capibaras | Catálogo de productos" description="Capibaras: bolsas de toquilla en distintas medidas, hamacas y artesanías hechas a mano." schema={orgSchema} />
     <section className="hero">
       <div>
         <p className="eyebrow">Artesanías hechas a mano</p>
         <h1>Capibaras</h1>
         <p className="lead">Bolsas de toquilla en distintas medidas, hamacas y otras artesanías elaboradas a mano en un penal. Cada pieza apoya el trabajo y la reinserción de quienes la hacen.</p>
-        <div className="actions"><Link className="btn" to="/catalogo">Comprar ahora</Link><Link className="btn ghost" to="/nosotros">Conoce la marca</Link></div>
+        <div className="actions"><Link className="btn" to="/catalogo">Ver catálogo</Link><Link className="btn ghost" to="/nosotros">Conoce la marca</Link></div>
       </div>
       <div className="hero-art" aria-hidden="true"><img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" width="420" /></div>
     </section>
@@ -134,22 +117,13 @@ function Home() {
     <section className="section">
       <div className="section-head"><h2>Categorías</h2></div>
       <div className="grid">{['Bolsas de toquilla', 'Hamacas', 'Otras artesanías'].map(c => (
-        <Link key={c} className="cat-tile" to="/catalogo"><span>{c}</span><small>Comprar →</small></Link>))}
+        <Link key={c} className="cat-tile" to="/catalogo"><span>{c}</span><small>Ver →</small></Link>))}
       </div>
     </section>
     <section className="section newsletter">
       <h2>Entérate primero</h2>
       <p>Nuevos productos y ofertas, sin spam.</p>
       <form onSubmit={e => e.preventDefault()}><label>Correo<input type="email" required placeholder="tu@correo.com" /></label><button className="btn" type="submit">Suscribirme</button></form>
-    </section>
-    <section className="section steps">
-      <h2>El ciclo Capibaras</h2>
-      <ol>
-        <li><b>Captura</b><span>Sube la foto desde el móvil a Drive.</span></li>
-        <li><b>Composición</b><span>Recorte, formatos y logo exacto por código.</span></li>
-        <li><b>Aprobación</b><span>Nombre, precio, texto y canales.</span></li>
-        <li><b>Publicación</b><span>Enlace y estado por plataforma, sin duplicar.</span></li>
-      </ol>
     </section>
   </Shell>
 }
@@ -158,7 +132,7 @@ function Catalog() {
   const [q, setQ] = useState('')
   const list = products.filter(p => (p.name + p.category).toLowerCase().includes(q.toLowerCase()))
   return <Shell>
-    <Seo title="Catálogo | Capibaras" description="Catálogo Capibaras: bolsas de toquilla, hamacas y artesanías hechas a mano, con precios en pesos mexicanos." path="/catalogo" schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Catálogo Capibaras', url: SITE + '/catalogo', inLanguage: 'es-MX' }} />
+    <Seo title="Catálogo | Capibaras" description="Catálogo Capibaras: bolsas de toquilla, hamacas y artesanías hechas a mano." path="/catalogo" schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Catálogo Capibaras', url: SITE + '/catalogo', inLanguage: 'es-MX' }} />
     <section className="section">
       <p className="eyebrow">Catálogo</p><h1>Productos</h1>
       <label className="search">Buscar<input value={q} onChange={e => setQ(e.target.value)} placeholder="Nombre o categoría" /></label>
@@ -172,19 +146,19 @@ function ProductPage() {
   const { slug } = useParams()
   const p = products.find(x => x.slug === slug) || products[0]
   const schema = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Product', name: p.name, category: p.category, brand: { '@type': 'Brand', name: 'Capibaras' }, image: SITE + '/og.svg', offers: { '@type': 'Offer', priceCurrency: 'MXN', price: p.price, availability: 'https://schema.org/InStock', url: `${SITE}/producto/${p.slug}` } },
+    { '@type': 'Product', name: p.name, category: p.category, brand: { '@type': 'Brand', name: 'Capibaras' }, image: SITE + '/og.svg' },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Catálogo', item: SITE + '/catalogo' }, { '@type': 'ListItem', position: 3, name: p.name }] },
   ] }
   return <Shell>
-    <Seo title={`${p.name} | Capibaras`} description={`${p.name} de Capibaras por ${money(p.price)} MXN. Consulta disponibilidad y envío.`} path={`/producto/${p.slug}`} schema={schema} />
+    <Seo title={`${p.name} | Capibaras`} description={`${p.name} de Capibaras, artesanía hecha a mano. Precio por confirmar.`} path={`/producto/${p.slug}`} schema={schema} />
     <section className="section product">
       <div className="thumb big" style={{ background: `linear-gradient(145deg,hsl(${p.hue} 75% 55%),hsl(${p.hue + 50} 80% 35%))` }}><span>Capibaras</span><b>{p.category[0]}</b></div>
       <div>
         <nav aria-label="Migas de pan"><Link to="/">Inicio</Link> / <Link to="/catalogo">Catálogo</Link> / {p.name}</nav>
         <p className="eyebrow">{p.category}</p><h1>{p.name}</h1>
-        <p className="price">{money(p.price)} MXN</p>
-        <p>Ficha de ejemplo. Aquí van descripción real, variantes, existencias, envío y botón de compra o contacto.</p>
-        <div className="actions"><button className="btn" onClick={addToCart}>Agregar al carrito</button><Link className="btn ghost" to="/contacto">Preguntar</Link></div>
+        <p className="price">Precio por confirmar</p>
+        <p>Pieza artesanal hecha a mano. Medidas, precio y disponibilidad por confirmar; pregúntanos por esta pieza.</p>
+        <div className="actions"><Link className="btn" to="/contacto">Preguntar por esta pieza</Link></div>
       </div>
     </section>
   </Shell>
